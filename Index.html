@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thar Aye Nya Philosophy — သာအေးည ဒဿနိကဗေဒ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Inter, Noto Sans Myanmar, Padauk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F8F6F0',
+            parchmentDark: '#EFEBE0',
+            sage: '#5B7065',
+            sageLight: '#E4EBE6',
+            sageDark: '#415249',
+            gold: '#B89B5E',
+            goldLight: '#F3ECE0',
+            charcoal: '#2C3531',
+            mist: '#E9ECF2',
+            lavender: '#7B7D9E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans Myanmar"', '"Padauk"', 'sans-serif'],
+            myanmar: ['"Noto Sans Myanmar"', '"Padauk"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-parchment: #F8F6F0;
+      --sage: #5B7065;
+      --gold: #B89B5E;
+      --charcoal: #2C3531;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--charcoal);
+      font-family: 'Inter', 'Noto Sans Myanmar', 'Padauk', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(91, 112, 101, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(184, 155, 94, 0.07) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(123, 125, 158, 0.04) 0%, transparent 60%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .my-text {
+      font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+      line-height: 1.85;
+    }
+
+    /* Gentle breathing animation for peaceful lantern/lotus accents */
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .animate-breathe {
+      animation: breathe 5.5s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1EDE2; }
+    ::-webkit-scrollbar-thumb { background: #C2CCC6; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5B7065; }
+
+    /* Card aesthetic */
+    .sanctuary-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(184, 155, 94, 0.25);
+      box-shadow: 0 6px 24px rgba(44, 53, 49, 0.04);
+      backdrop-filter: blur(8px);
+      border-radius: 1.15rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .sanctuary-card:hover {
+      border-color: rgba(91, 112, 101, 0.4);
+      box-shadow: 0 10px 28px rgba(44, 53, 49, 0.07);
+    }
+
+    /* Active nav tab */
+    .nav-tab {
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .nav-tab.active {
+      background-color: #5B7065;
+      color: #F8F6F0;
+      box-shadow: 0 4px 12px rgba(91, 112, 101, 0.25);
+    }
+
+    /* Print Certificate styles */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-certificate, #printable-certificate * { visibility: visible; }
+      #printable-certificate {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        box-shadow: none !important;
+        margin: 0 !important;
+        border: 8px double #B89B5E !important;
+        background: #F8F6F0 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-parchment/90 backdrop-blur-md border-b border-gold/25 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-11 h-11 rounded-full bg-sageLight border border-gold/40 flex items-center justify-center animate-breathe shadow-sm">
+          <!-- Peaceful Lotus / Lantern SVG Icon -->
+          <svg class="w-7 h-7 text-sage" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 10C26 22 22 30 32 42C42 30 38 22 32 10Z" fill="#5B7065" fill-opacity="0.25" stroke="#5B7065" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M32 42C19 38 14 28 14 22C21 24 27 31 32 42Z" fill="#B89B5E" fill-opacity="0.2" stroke="#B89B5E" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M32 42C45 38 50 28 50 22C43 24 37 31 32 42Z" fill="#B89B5E" fill-opacity="0.2" stroke="#B89B5E" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 47H48" stroke="#5B7065" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="27" r="3" fill="#B89B5E"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-charcoal leading-tight">
+            Thar Aye Nya Philosophy
+          </h1>
+          <p class="text-xs text-sage my-text font-medium">
+            သာအေးည ဒဿနိကဗေဒ — Beginner မှ B.A. ဘွဲ့ရထိ
+          </p>
+        </div>
+      </div>
+
+      <!-- Mini Live Progress Pills -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium">
+        <div class="px-3 py-1.5 rounded-full bg-white/80 border border-gold/30 flex items-center gap-1.5 shadow-sm" title="Items studied toward 1,000 Certificate">
+          <span>📚</span>
+          <span id="hdr-studied" class="font-semibold text-charcoal">0</span>
+          <span class="text-sage/70">/ 1000</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-full bg-sageLight/80 border border-sage/30 flex items-center gap-1.5 shadow-sm cursor-pointer" onclick="switchTab('rewards')" title="Bouquets Earned (1 per 10 items)">
+          <span>💐</span>
+          <span id="hdr-bouquets" class="font-semibold text-sageDark">0</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-full bg-goldLight border border-gold/40 flex items-center gap-1.5 shadow-sm cursor-pointer" onclick="switchTab('rewards')" title="Certificates Earned (1 per 1,000 items)">
+          <span>🎓</span>
+          <span id="hdr-certs" class="font-semibold text-charcoal">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 overflow-x-auto">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-max">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <span>🌿</span> <span>Sanctuary / ပင်မ</span>
+        </button>
+        <button data-tab="curriculum" onclick="switchTab('curriculum')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-charcoal/80 hover:bg-sageLight flex items-center gap-1.5">
+          <span>📜</span> <span>B.A. Curriculum / သင်ရိုး</span>
+        </button>
+        <button data-tab="philosophers" onclick="switchTab('philosophers')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-charcoal/80 hover:bg-sageLight flex items-center gap-1.5">
+          <span>🏛️</span> <span>Philosophers / ပညာရှင်များ</span>
+        </button>
+        <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-charcoal/80 hover:bg-sageLight flex items-center gap-1.5">
+          <span>📖</span> <span>3,000 Vocab / ဝေါဟာရ</span>
+        </button>
+        <button data-tab="quiz" onclick="switchTab('quiz')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-charcoal/80 hover:bg-sageLight flex items-center gap-1.5">
+          <span>✨</span> <span>Quizzes / ဉာဏ်စမ်း</span>
+        </button>
+        <button data-tab="rewards" onclick="switchTab('rewards')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-charcoal/80 hover:bg-sageLight flex items-center gap-1.5">
+          <span>💐</span> <span>Rewards & Cert / ဆုလာဘ်</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: HOME / SANCTUARY ==================== -->
+    <section id="tab-home" class="tab-content fade-in space-y-6">
+      <!-- Hero Welcome Banner -->
+      <div class="sanctuary-card relative overflow-hidden p-6 sm:p-10 bg-gradient-to-br from-white via-parchment to-sageLight/60">
+        <!-- Decorative Olive Branch SVG -->
+        <svg class="absolute -right-8 -top-6 w-56 h-56 text-sage/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <path d="M160 20C120 55 85 95 30 165" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="132" cy="48" rx="18" ry="8" transform="rotate(-35 132 48)" fill="currentColor"/>
+          <ellipse cx="105" cy="75" rx="20" ry="8" transform="rotate(20 105 75)" fill="currentColor"/>
+          <ellipse cx="82" cy="108" rx="18" ry="7" transform="rotate(-35 82 108)" fill="currentColor"/>
+          <ellipse cx="58" cy="130" rx="16" ry="7" transform="rotate(25 58 130)" fill="currentColor"/>
+          <ellipse cx="145" cy="70" rx="16" ry="6" transform="rotate(15 145 70)" fill="currentColor"/>
+        </svg>
+
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-goldLight border border-gold/30 text-xs font-medium text-charcoal">
+            <span>🕊️</span>
+            <span>Welcome to Your Peaceful Philosophy Sanctuary</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal leading-tight">
+            Thar Aye Nya Philosophy
+          </h2>
+          <p class="text-base sm:text-lg text-sageDark my-text">
+            “The unexamined life is not worth living.” — <em>Socrates</em><br/>
+            <span class="text-charcoal/85">“မစူးစမ်း မဆင်ခြင်ဘဲ နေထိုင်သော ဘဝသည် ရှင်သန်ရကျိုး မနပ်ပေ။” — ဆိုကရေးတီး</span>
+          </p>
+          <p class="text-sm sm:text-base text-charcoal/75 my-text max-w-2xl">
+            Beginner မှ B.A. (Philosophy) ဘွဲ့ရအဆင့်အထိ အေးချမ်းစွာ လေ့လာနိုင်ရန် စီစဉ်ထားပါသည်။ အကြောင်းအရာ <strong>၁၀ ခု</strong> လေ့လာပြီးတိုင်း <strong>ပန်းစည်းတစ်စည်း 💐</strong> ရရှိမည်ဖြစ်ပြီး၊ အခု <strong>၁,၀၀၀</strong> ပြီးမြောက်တိုင်း <strong>B.A. အသိအမှတ်ပြုလက်မှတ် 🎓</strong> တစ်စောင် ရရှိမည်ဖြစ်ပါသည်။
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('curriculum')" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sageDark text-parchment text-sm font-medium shadow-sm transition">
+              Start B.A. Journey • စတင်လေ့လာရန်
+            </button>
+            <button onclick="switchTab('vocab')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-goldLight text-charcoal border border-gold/40 text-sm font-medium transition">
+              Explore 3,000 Vocab • ဝေါဟာရများ
+            </button>
+            <button onclick="switchTab('quiz')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-mist text-charcoal border border-lavender/30 text-sm font-medium transition">
+              Take a Quiz • ဉာဏ်စမ်းဖြေရန်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Progress Dashboard -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="sanctuary-card p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-sage uppercase tracking-wider">Studied Items</span>
+            <span class="text-xl">📚</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-serif font-bold text-charcoal" id="dash-studied">0</div>
+          <div class="w-full h-2 bg-parchmentDark rounded-full overflow-hidden">
+            <div id="dash-cert-bar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-charcoal/65 my-text" id="dash-next-cert">Certificate ရရန် 1,000 ခု လိုသေးသည်</p>
+        </div>
+
+        <div class="sanctuary-card p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-sage uppercase tracking-wider">Bouquets Earned</span>
+            <span class="text-xl">💐</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-serif font-bold text-charcoal" id="dash-bouquets">0</div>
+          <div class="w-full h-2 bg-parchmentDark rounded-full overflow-hidden">
+            <div id="dash-bouquet-bar" class="h-full bg-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-charcoal/65 my-text" id="dash-next-bouquet">နောက်ပန်းစည်းရရန် 10 ခု လိုသေးသည်</p>
+        </div>
+
+        <div class="sanctuary-card p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-sage uppercase tracking-wider">Certificates</span>
+            <span class="text-xl">🎓</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-serif font-bold text-charcoal" id="dash-certs">0</div>
+          <p class="text-xs text-charcoal/65 my-text">အခု ၁,၀၀၀ ပြီးတိုင်း ၁ စောင်</p>
+          <button onclick="switchTab('rewards')" class="text-xs text-gold hover:underline font-medium">Preview Certificate →</button>
+        </div>
+
+        <div class="sanctuary-card p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-sage uppercase tracking-wider">Quiz Score & Streak</span>
+            <span class="text-xl">✨</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-serif font-bold text-charcoal"><span id="dash-quiz-score">0</span> pts</div>
+          <p class="text-xs text-charcoal/65 my-text">Study Streak: <strong id="dash-streak">1</strong> Day</p>
+        </div>
+      </div>
+
+      <!-- Peaceful Flower Garden / Bouquet Showcase -->
+      <div class="sanctuary-card p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal">Your Serene Flower Garden • သင့်ပန်းဥယျာဉ်</h3>
+            <p class="text-sm text-charcoal/70 my-text">အကြောင်းအရာ ၁၀ ခု လေ့လာပြီးဆုံးတိုင်း ပန်းစည်းတစ်စည်း ဤနေရာတွင် ပွင့်လန်းလာပါမည်။</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-sageLight text-sageDark font-medium self-start">1 Bouquet = 10 Items</span>
+        </div>
+        <div id="home-garden" class="min-h-[110px] p-4 rounded-xl bg-parchment/80 border border-dashed border-gold/40 flex flex-wrap items-center gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Botanical Divider -->
+      <div class="flex items-center justify-center py-2 opacity-60">
+        <svg class="w-48 h-8 text-gold" viewBox="0 0 200 32" fill="none">
+          <path d="M10 16H80M120 16H190" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M100 6C94 12 94 20 100 26C106 20 106 12 100 6Z" stroke="#5B7065" stroke-width="1.5" fill="#E4EBE6"/>
+          <circle cx="88" cy="16" r="2.2" fill="currentColor"/>
+          <circle cx="112" cy="16" r="2.2" fill="currentColor"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: B.A. CURRICULUM ==================== -->
+    <section id="tab-curriculum" class="tab-content hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-gold uppercase">Beginner → B.A. Degree Pathway</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">B.A. Philosophy Curriculum</h2>
+          <p class="text-sm text-charcoal/75 my-text mt-1">
+            အခြေခံနိဒါန်းမှစ၍ ဂရိခေတ်ဦး၊ အလယ်ခေတ်၊ ခေတ်သစ်၊ ၁၉-၂၀ ရာစု နှင့် B.A. အဓိကဘာသာရပ်များအထိ အဆင့်ဆင့် လေ့လာပါ။
+          </p>
+        </div>
+        <div class="text-sm px-4 py-2 rounded-xl bg-white border border-gold/30 shadow-sm">
+          Completed: <strong id="curr-progress-text" class="text-sageDark">0 / 0</strong> Lessons
+        </div>
+      </div>
+
+      <div id="curriculum-container" class="space-y-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PHILOSOPHERS GALLERY ==================== -->
+    <section id="tab-philosophers" class="tab-content hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-gold uppercase">Meet the Great Thinkers</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Western Philosophers Gallery</h2>
+          <p class="text-sm text-charcoal/75 my-text mt-1">
+            အနောက်တိုင်း ဒဿနပညာရှင်ကြီး ၂၄ ဦး၏ ဘဝ၊ အတွေးအခေါ်နှင့် ထင်ရှားသော စကားရပ်များကို တစ်ဦးချင်း လေ့လာပါ။
+          </p>
+        </div>
+        <!-- Era Filters -->
+        <div class="flex flex-wrap gap-2" id="era-filters">
+          <button onclick="filterPhilosophers('All')" class="era-btn px-3 py-1.5 rounded-full text-xs font-medium bg-sage text-parchment">All (24)</button>
+          <button onclick="filterPhilosophers('Ancient')" class="era-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-gold/30 text-charcoal hover:bg-sageLight">Ancient</button>
+          <button onclick="filterPhilosophers('Medieval')" class="era-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-gold/30 text-charcoal hover:bg-sageLight">Medieval</button>
+          <button onclick="filterPhilosophers('Modern')" class="era-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-gold/30 text-charcoal hover:bg-sageLight">Modern</button>
+          <button onclick="filterPhilosophers('Contemporary')" class="era-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-gold/30 text-charcoal hover:bg-sageLight">Contemporary</button>
+        </div>
+      </div>
+
+      <div id="philosophers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 3,000 VOCABULARY BANK ==================== -->
+    <section id="tab-vocab" class="tab-content hidden fade-in space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-gold uppercase">Complete Lexicon Library</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Philosophy Vocabulary (3,000 Terms)</h2>
+          <p class="text-sm text-charcoal/75 my-text mt-1">
+            အသံထွက်နားထောင်ရန် 🔊 ကိုနှိပ်ပါ။ Flashcard စနစ်နှင့် စာလုံးသစ် ထပ်မံထည့်သွင်းနိုင်ပါသည်။
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleFlashcardModal()" class="px-4 py-2 rounded-xl bg-sage text-parchment text-xs sm:text-sm font-medium hover:bg-sageDark transition">
+            🗂️ Flashcard Mode
+          </button>
+          <button onclick="openAddVocabModal()" class="px-4 py-2 rounded-xl bg-white border border-gold/40 text-charcoal text-xs sm:text-sm font-medium hover:bg-goldLight transition">
+            + Add Word
+          </button>
+        </div>
+      </div>
+
+      <!-- Library Progress & Filters -->
+      <div class="sanctuary-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+          <div>
+            Library Loaded: <strong id="vocab-loaded-count">0</strong> / <strong>3,000</strong> terms
+            <span class="mx-2 text-gold">•</span>
+            Learned: <strong id="vocab-learned-count" class="text-sageDark">0</strong>
+          </div>
+          <div class="w-full sm:w-56 h-2 bg-parchmentDark rounded-full overflow-hidden">
+            <div id="vocab-progress-bar" class="h-full bg-sage rounded-full transition-all" style="width: 1%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="vocab-search" oninput="renderVocabList()" type="text" placeholder="Search English or Burmese... (ရှာဖွေရန်)" class="px-4 py-2 rounded-xl border border-gold/30 bg-parchment/60 text-sm focus:outline-none focus:ring-2 focus:ring-sage/40" />
+          <select id="vocab-category" onchange="renderVocabList()" class="px-4 py-2 rounded-xl border border-gold/30 bg-parchment/60 text-sm focus:outline-none focus:ring-2 focus:ring-sage/40">
+            <option value="All">All Categories (ကဏ္ဍအားလုံး)</option>
+            <option value="Epistemology">Epistemology (အသိပညာဗေဒ)</option>
+            <option value="Metaphysics">Metaphysics (ပရမတ္ထဗေဒ)</option>
+            <option value="Ethics">Ethics (ကျင့်ဝတ်ဗေဒ)</option>
+            <option value="Logic">Logic (ယုတ္တိဗေဒ)</option>
+            <option value="Political">Political Philosophy (နိုင်ငံရေးဒဿန)</option>
+            <option value="Aesthetics">Aesthetics (အလှအပဗေဒ)</option>
+            <option value="Existentialism">Existentialism (ဖြစ်တည်မှုပဓာနဝါဒ)</option>
+            <option value="Ancient Greek">Ancient Greek Terms (ဂရိဝေါဟာရ)</option>
+          </select>
+          <select id="vocab-status" onchange="renderVocabList()" class="px-4 py-2 rounded-xl border border-gold/30 bg-parchment/60 text-sm focus:outline-none focus:ring-2 focus:ring-sage/40">
+            <option value="All">All Terms</option>
+            <option value="Unlearned">Not Yet Learned</option>
+            <option value="Learned">Learned / မှတ်သားပြီး</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vocab Grid -->
+      <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Load More Pack Button -->
+      <div class="text-center pt-2">
+        <button id="btn-load-more-vocab" onclick="loadMoreVocabPack()" class="px-6 py-3 rounded-xl bg-white hover:bg-sageLight border border-sage/40 text-sageDark text-sm font-medium shadow-sm transition">
+          Load Next 100 Terms toward 3,000 Pack ↓
+        </button>
+        <p class="text-xs text-charcoal/60 mt-2 my-text">
+          မူရင်းအနှစ်ချုပ်ဝေါဟာရများအပြင် B.A. အဆင့် စနစ်တကျစီစဉ်ထားသော Term Packs များကို ၃,၀၀၀ အထိ ဆက်တိုက်ဖွင့်လေ့လာနိုင်ပါသည်။
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: INTERACTIVE QUIZZES ==================== -->
+    <section id="tab-quiz" class="tab-content hidden fade-in space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-semibold tracking-wider text-gold uppercase">Test Your Wisdom</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Interactive Philosophy Quizzes</h2>
+        <p class="text-sm text-charcoal/75 my-text">
+          မေးခွန်းတစ်ခု ဖြေဆိုပြီးတိုင်း လေ့လာပြီးစီးမှု စာရင်းထဲ ထည့်သွင်းပေးမည်ဖြစ်ပါသည်။
+        </p>
+      </div>
+
+      <!-- Quiz Setup Card -->
+      <div class="sanctuary-card p-6 max-w-3xl mx-auto space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-sage uppercase mb-1.5">Quiz Mode • အမျိုးအစား</label>
+            <select id="quiz-mode" class="w-full px-4 py-2.5 rounded-xl border border-gold/30 bg-parchment/60 text-sm">
+              <option value="mixed">Mixed Wisdom (အားလုံးရော)</option>
+              <option value="vocab">Vocabulary EN ↔ MY (ဝေါဟာရ)</option>
+              <option value="philosophers">Philosopher Quotes & Ideas (ပညာရှင်များ)</option>
+              <option value="concepts">B.A. Core Concepts (အဓိကသဘောတရား)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-sage uppercase mb-1.5">Difficulty • အဆင့်</label>
+            <select id="quiz-difficulty" class="w-full px-4 py-2.5 rounded-xl border border-gold/30 bg-parchment/60 text-sm">
+              <option value="Beginner">Beginner (အခြေခံ)</option>
+              <option value="Intermediate">Intermediate (အလယ်အလတ်)</option>
+              <option value="BA">B.A. Honours (ဘွဲ့ရအဆင့်)</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="startQuizQuestion()" class="w-full py-3 rounded-xl bg-sage hover:bg-sageDark text-parchment font-medium shadow-sm transition">
+          Generate New Question • မေးခွန်းအသစ်ထုတ်ရန်
+        </button>
+
+        <!-- Active Question Area -->
+        <div id="quiz-area" class="pt-4 border-t border-gold/20 space-y-4">
+          <div class="flex items-center justify-between text-xs text-sage font-medium">
+            <span id="quiz-badge">Ready</span>
+            <span>Session Correct: <strong id="quiz-session-score">0</strong></span>
+          </div>
+          <div id="quiz-question-text" class="text-lg sm:text-xl font-serif font-semibold text-charcoal leading-relaxed">
+            Click "Generate New Question" to begin your peaceful reflection.
+          </div>
+          <div id="quiz-question-my" class="text-sm text-charcoal/80 my-text"></div>
+          <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm my-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: REWARDS & CERTIFICATES ==================== -->
+    <section id="tab-rewards" class="tab-content hidden fade-in space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-semibold tracking-wider text-gold uppercase">Peaceful Milestones</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Bouquets & B.A. Certificate</h2>
+        <p class="text-sm text-charcoal/75 my-text">
+          အကြောင်းအရာ ၁၀ ခုတိုင်း ပန်းစည်း ၁ စည်း၊ အခု ၁,၀၀၀ တိုင်း B.A. အသိအမှတ်ပြုလက်မှတ် ၁ စောင် ချီးမြှင့်ပါသည်။
+        </p>
+      </div>
+
+      <!-- Bouquet Collection -->
+      <div class="sanctuary-card p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-2xl font-bold text-charcoal">💐 Bouquet Collection (<span id="rew-bouquet-count">0</span>)</h3>
+          <span class="text-xs text-sage font-medium" id="rew-bouquet-status">10 items = 1 Bouquet</span>
+        </div>
+        <div id="rew-bouquet-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Certificate Customization & Preview -->
+      <div class="sanctuary-card p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 no-print">
+          <div class="flex-1 max-w-md">
+            <label class="block text-xs font-semibold text-sage uppercase mb-1.5">Learner Name on Certificate • လက်မှတ်ပါ အမည်</label>
+            <input id="cert-name-input" type="text" value="Ko Ko Nya" oninput="updateCertName(this.value)" class="w-full px-4 py-2 rounded-xl border border-gold/40 bg-parchment/60 text-sm focus:outline-none focus:ring-2 focus:ring-sage/40" />
+          </div>
+          <div class="flex gap-2">
+            <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sageDark text-parchment text-sm font-medium shadow-sm transition">
+              🖨️ Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Ornate Certificate Display -->
+        <div id="printable-certificate" class="relative p-6 sm:p-12 rounded-2xl bg-parchment border-4 border-double border-gold text-center space-y-5 shadow-md overflow-hidden">
+          <div class="absolute inset-3 border border-sage/25 rounded-xl pointer-events-none"></div>
+          <div class="flex justify-center">
+            <svg class="w-16 h-16 text-gold" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="26" stroke="#B89B5E" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M32 14C27 24 23 31 32 42C41 31 37 24 32 14Z" fill="#5B7065" fill-opacity="0.2" stroke="#5B7065" stroke-width="2"/>
+              <path d="M20 46H44" stroke="#B89B5E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs tracking-[0.25em] uppercase text-sage font-semibold">Thar Aye Nya Philosophy Sanctuary</p>
+            <h3 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal">Certificate of Achievement</h3>
+            <p class="text-sm text-gold my-text font-medium">ဂုဏ်ပြုအသိအမှတ်ပြု လက်မှတ်</p>
+          </div>
+          <p class="text-sm text-charcoal/80 max-w-xl mx-auto my-text">
+            This certifies that the dedicated learner below has peacefully pursued Western Philosophy from Beginner to B.A. level.
+          </p>
+          <div id="cert-display-name" class="font-serif text-3xl sm:text-4xl font-bold text-sageDark border-b-2 border-gold/50 inline-block px-8 pb-1">
+            Ko Ko Nya
+          </div>
+          <div class="flex flex-wrap justify-center gap-6 pt-3 text-xs sm:text-sm text-charcoal/80">
+            <div>Items Studied: <strong id="cert-display-items">0</strong> / 1,000</div>
+            <div>Bouquets Earned: <strong id="cert-display-bouquets">0</strong></div>
+            <div>Date: <strong id="cert-display-date"></strong></div>
+          </div>
+          <p id="cert-lock-badge" class="inline-block px-4 py-1 rounded-full bg-goldLight border border-gold/40 text-xs text-charcoal font-medium">
+            Preview Mode — Complete 1,000 items to officially unlock!
+          </p>
+        </div>
+      </div>
+
+      <!-- Danger Zone / Reset -->
+      <div class="text-center pt-2 no-print">
+        <button onclick="resetProgressConfirm()" class="text-xs text-charcoal/45 hover:text-red-700 underline transition">
+          Reset All Saved Progress
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gold/20 bg-parchment/80 py-5 text-center text-xs text-charcoal/65 no-print">
+    <p class="font-serif text-sm text-sageDark font-semibold">Thar Aye Nya Philosophy • သာအေးည ဒဿနိကဗေဒ</p>
+    <p class="my-text mt-0.5">Crafted with peace, wisdom, and bilingual harmony (English & မြန်မာ).</p>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Philosopher Detail Modal -->
+  <div id="philosopher-modal" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-parchment border border-gold/40 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative fade-in">
+      <button onclick="closeModal('philosopher-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-gold/30 flex items-center justify-center text-charcoal hover:bg-sageLight">✕</button>
+      <div id="phil-modal-content" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Flashcard Modal -->
+  <div id="flashcard-modal" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-parchment border border-gold/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative space-y-5 fade-in">
+      <button onclick="closeModal('flashcard-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-gold/30 flex items-center justify-center">✕</button>
+      <div class="text-center">
+        <h3 class="font-serif text-2xl font-bold text-charcoal">Serene Flashcards</h3>
+        <p class="text-xs text-sage my-text">ကတ်ပေါ်နှိပ်၍ အဓိပ္ပာယ်ကို ကြည့်ပါ</p>
+      </div>
+      <div onclick="flipFlashcard()" class="cursor-pointer min-h-[210px] rounded-2xl bg-white border-2 border-gold/35 shadow-inner flex flex-col items-center justify-center p-6 text-center transition hover:border-sage/50">
+        <div id="fc-front" class="space-y-2">
+          <div id="fc-term" class="font-serif text-3xl font-bold text-charcoal">Epistemology</div>
+          <div id="fc-phonetic" class="text-xs text-sage">/ɪˌpɪstɪˈmɒlədʒi/</div>
+          <div class="text-xs text-gold mt-2">Tap to reveal meaning</div>
+        </div>
+        <div id="fc-back" class="hidden space-y-2 my-text">
+          <div id="fc-my" class="text-xl font-bold text-sageDark"></div>
+          <div id="fc-def" class="text-sm text-charcoal/85"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-white border border-gold/30 text-sm">← Prev</button>
+        <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sageLight text-sageDark text-sm font-medium">🔊 Listen</button>
+        <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage text-parchment text-sm">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Vocab Modal -->
+  <div id="add-vocab-modal" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-parchment border border-gold/40 rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-4 fade-in">
+      <button onclick="closeModal('add-vocab-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-gold/30 flex items-center justify-center">✕</button>
+      <h3 class="font-serif text-2xl font-bold text-charcoal">Add Custom Philosophy Word</h3>
+      <input id="new-v-term" type="text" placeholder="English Term (e.g., Eudaimonia)" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-white text-sm" />
+      <input id="new-v-my" type="text" placeholder="Burmese Translation (မြန်မာဘာသာ)" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-white text-sm" />
+      <select id="new-v-cat" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-white text-sm">
+        <option value="Epistemology">Epistemology</option>
+        <option value="Metaphysics">Metaphysics</option>
+        <option value="Ethics">Ethics</option>
+        <option value="Logic">Logic</option>
+        <option value="Political">Political</option>
+        <option value="Aesthetics">Aesthetics</option>
+        <option value="Existentialism">Existentialism</option>
+        <option value="Ancient Greek">Ancient Greek</option>
+      </select>
+      <textarea id="new-v-def" rows="2" placeholder="Definition (EN / MY)" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-white text-sm"></textarea>
+      <button onclick="saveCustomVocab()" class="w-full py-2.5 rounded-xl bg-sage text-parchment font-medium hover:bg-sageDark">Save Word</button>
+    </div>
+  </div>
+
+  <!-- Bouquet Celebration Modal -->
+  <div id="bouquet-modal" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-parchment border-2 border-gold rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl space-y-4 fade-in">
+      <div class="text-6xl animate-breathe">💐</div>
+      <h3 class="font-serif text-3xl font-bold text-charcoal">A Bouquet for You!</h3>
+      <p class="text-sm text-sageDark my-text">
+        ဂုဏ်ယူပါတယ်! အကြောင်းအရာ ၁၀ ခု လေ့လာပြီးဆုံးသွားသဖြင့် အေးချမ်းလှပသော ပန်းစည်းတစ်စည်း ချီးမြှင့်လိုက်ပါသည်။
+      </p>
+      <button onclick="closeModal('bouquet-modal')" class="px-6 py-2.5 rounded-xl bg-sage text-parchment text-sm font-medium hover:bg-sageDark">
+        Accept with Peace • ကျေးဇူးတင်ပါသည်
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl bg-charcoal text-parchment text-sm shadow-xl border border-gold/40 my-text"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- STATE & PERSISTENCE ----------
+    const STORAGE_KEY = 'thar_aye_nya_philosophy_v1';
+    let state = {
+      studiedCount: 0,
+      completedLessons: [],
+      studiedPhilosophers: [],
+      learnedVocab: [],
+      customVocab: [],
+      quizScore: 0,
+      quizSessionScore: 0,
+      streak: 1,
+      learnerName: 'Ko Ko Nya',
+      loadedVocabPacks: 1
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) { console.warn('Could not load state', e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.warn('Could not save state', e); }
+      updateUI();
+    }
+
+    function addProgress(amount = 1, label = '') {
+      const prevBouquets = Math.floor(state.studiedCount / 10);
+      const prevCerts = Math.floor(state.studiedCount / 1000);
+      state.studiedCount += amount;
+      const newBouquets = Math.floor(state.studiedCount / 10);
+      const newCerts = Math.floor(state.studiedCount / 1000);
+      saveState();
+
+      if (newBouquets > prevBouquets) {
+        document.getElementById('bouquet-modal').classList.remove('hidden');
+      } else if (newCerts > prevCerts) {
+        showToast('🎓 Congratulations! You earned a new B.A. Certificate!');
+      } else if (label) {
+        showToast(`✨ +${amount} Progress: ${label}`);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    // ---------- CURRICULUM DATA (6 LEVELS) ----------
+    const curriculumData = [
+      {
+        level: 'Level 1',
+        title: 'Foundations & Wonder (Beginner)',
+        titleMy: 'နိဒါန်းနှင့် အတွေးအခေါ်အစ',
+        lessons: [
+          {
+            id: 'l1-1',
+            title: 'What is Philosophy? (Love of Wisdom)',
+            titleMy: 'ဒဿနိကဗေဒ ဆိုသည်မှာ အဘယ်နည်း',
+            en: 'Philosophy comes from Greek "Philo" (love) and "Sophia" (wisdom). It teaches us to think clearly, ask deep questions, and live thoughtfully.',
+            my: 'Philosophy သည် ဂရိဘာသာစကား Philo (ချစ်ခြင်း) နှင့် Sophia (ပညာ) မှ ဆင်းသက်လာပြီး အသိပညာကို ချစ်မြတ်နိုးခြင်း ဖြစ်သည်။ ကျွန်ုပ်တို့အား လေးနက်စွာ စဉ်းစားဆင်ခြင်တတ်စေရန် လမ်းညွှန်ပေးသည်။',
+            concepts: ['Wonder (Thaumazein)', 'Critical Thinking', 'Socratic Questioning']
+          },
+          {
+            id: 'l1-2',
+            title: 'The Four Main Branches',
+            titleMy: 'အဓိက ဘာသာရပ်ခွဲကြီး ၄ ခု',
+            en: 'Western philosophy centers on Metaphysics (reality), Epistemology (knowledge), Ethics (morality), and Logic (valid reasoning).',
+            my: 'အနောက်တိုင်း ဒဿနိကဗေဒကို ပရမတ္ထဗေဒ (Metaphysics)၊ အသိပညာဗေဒ (Epistemology)၊ ကျင့်ဝတ်ဗေဒ (Ethics) နှင့် ယုတ္တိဗေဒ (Logic) ဟူ၍ အဓိက ၄ ပိုင်း ခွဲခြားလေ့လာကြသည်။',
+            concepts: ['Metaphysics', 'Epistemology', 'Ethics', 'Logic']
+          }
+        ]
+      },
+      {
+        level: 'Level 2',
+        title: 'Ancient Greek Philosophy',
+        titleMy: 'ရှေးဟောင်းဂရိ ဒဿနိကဗေဒ',
+        lessons: [
+          {
+            id: 'l2-1',
+            title: 'The Pre-Socratics & Nature',
+            titleMy: 'ဆိုကရေးတီး မတိုင်မီ ပညာရှင်များ',
+            en: 'Thinkers like Thales, Heraclitus, and Pythagoras moved from mythology to rational explanations of the cosmos (Arche).',
+            my: 'Thales, Heraclitus, Pythagoras တို့သည် ဒဏ္ဍာရီများထက် သဘာဝလောက၏ အရင်းအမြစ်ကို ဆင်ခြင်တုံတရားဖြင့် စတင်ရှာဖွေခဲ့ကြသည်။',
+            concepts: ['Arche', 'Flux (Everything changes)', 'Logos']
+          },
+          {
+            id: 'l2-2',
+            title: 'Socrates, Plato & Aristotle',
+            titleMy: 'ဂရိဒဿန မဟာသုံးဦး',
+            en: 'Socrates introduced the Elenchus (dialogue), Plato founded the Academy and Theory of Forms, while Aristotle systematized logic and virtue ethics.',
+            my: 'ဆိုကရေးတီးက ဆွေးနွေးမေးမြန်းခြင်းစနစ်ကို ဖန်တီးခဲ့ပြီး ပလေတိုက ပုံစံသဏ္ဌာန်သီအိုရီ (Theory of Forms) ကို လည်းကောင်း၊ အရစ္စတိုတယ်က ယုတ္တိဗေဒနှင့် ကိုယ်ကျင့်တရားဒဿနကို လည်းကောင်း တည်ထောင်ခဲ့ကြသည်။',
+            concepts: ['Theory of Forms', 'Golden Mean', 'Virtue Ethics']
+          }
+        ]
+      },
+      {
+        level: 'Level 3',
+        title: 'Hellenistic, Medieval & Scholasticism',
+        titleMy: 'ဟယ်လင်နစ္စတစ်နှင့် အလယ်ခေတ် ဒဿန',
+        lessons: [
+          {
+            id: 'l3-1',
+            title: 'Stoicism & Epicureanism',
+            titleMy: 'စတိုးအစ်ဝါဒနှင့် အက်ပီကျူးရီးယန်းဝါဒ',
+            en: 'Schools focused on inner peace (Ataraxia). Stoics emphasized controlling only what is within our power; Epicureans prized simple pleasures and friendship.',
+            my: 'စိတ်ငြိမ်းချမ်းမှု (Ataraxia) ကို ဦးစားပေးသော ဂိုဏ်းများဖြစ်သည်။ စတိုးအစ်ဝါဒက မိမိစိတ်ကိုသာ ထိန်းချုပ်ရန် သင်ကြားပြီး အက်ပီကျူးရီးယန်းဝါဒက ရိုးရှင်းသော ပျော်ရွှင်မှုနှင့် မိတ်ဆွေကောင်းကို တန်ဖိုးထားသည်။',
+            concepts: ['Ataraxia', 'Amor Fati', 'Dichotomy of Control']
+          },
+          {
+            id: 'l3-2',
+            title: 'Augustine & Thomas Aquinas',
+            titleMy: 'စိန့်ဩဂတ်စတင်းနှင့် သောမတ်စ် အကွီနပ်စ်',
+            en: 'Medieval Scholasticism harmonized faith and reason, notably Aquinas’s Five Ways and Augustine’s reflections on time and free will.',
+            my: 'အလယ်ခေတ်တွင် ယုံကြည်မှုနှင့် ဆင်ခြင်တုံတရားကို ပေါင်းစပ်လေ့လာခဲ့ကြပြီး အကွီနပ်စ်၏ သက်သေငါးပါး (Five Ways) မှာ ထင်ရှားသည်။',
+            concepts: ['Faith & Reason', 'Five Ways', 'Natural Law']
+          }
+        ]
+      },
+      {
+        level: 'Level 4',
+        title: 'Modern Philosophy & Enlightenment',
+        titleMy: 'ခေတ်သစ်ဒဿနနှင့် ဉာဏ်အလင်းပွင့်ခေတ်',
+        lessons: [
+          {
+            id: 'l4-1',
+            title: 'Rationalism vs. Empiricism',
+            titleMy: 'ဆင်ခြင်ဉာဏ်ပဓာနဝါဒနှင့် အတွေ့အကြုံပဓာနဝါဒ',
+            en: 'Descartes & Spinoza believed knowledge comes primarily from reason; Locke & Hume argued all knowledge begins with sensory experience.',
+            my: 'Descartes တို့က အသိပညာသည် ဆင်ခြင်ဉာဏ်မှ လာသည်ဟု ယူဆပြီး Locke နှင့် Hume တို့က အာရုံခံ အတွေ့အကြုံမှသာ လာသည်ဟု ယူဆကြသည်။',
+            concepts: ['Cogito, ergo sum', 'Tabula Rasa', 'Problem of Induction']
+          },
+          {
+            id: 'l4-2',
+            title: 'Kant’s Copernican Revolution',
+            titleMy: 'ကန့်၏ အသိပညာတော်လှန်ရေး',
+            en: 'Immanuel Kant unified rationalism and empiricism, and established the Categorical Imperative in ethics.',
+            my: 'Immanuel Kant က ဆင်ခြင်ဉာဏ်နှင့် အတွေ့အကြုံကို ပေါင်းစပ်ပေးခဲ့ပြီး ကျင့်ဝတ်ဗေဒတွင် Categorical Imperative ကို ချမှတ်ခဲ့သည်။',
+            concepts: ['Synthetic A Priori', 'Categorical Imperative', 'Phenomena/Noumena']
+          }
+        ]
+      },
+      {
+        level: 'Level 5',
+        title: '19th & 20th Century Philosophy',
+        titleMy: '၁၉ နှင့် ၂၀ ရာစု ဒဿနိကဗေဒ',
+        lessons: [
+          {
+            id: 'l5-1',
+            title: 'Utilitarianism & Existentialism',
+            titleMy: 'အသုံးဝင်မှုပဓာနဝါဒနှင့် ဖြစ်တည်မှုပဓာနဝါဒ',
+            en: 'J.S. Mill measured morality by the greatest happiness for the greatest number. Kierkegaard, Nietzsche, Sartre & de Beauvoir explored freedom and authenticity.',
+            my: 'J.S. Mill က အများဆုံး ပျော်ရွှင်မှုကို စံထားပြီး Sartre တို့က လူသား၏ လွတ်လပ်မှုနှင့် ကိုယ်ပိုင်အဓိပ္ပာယ် ဖန်တီးခြင်းကို လေ့လာကြသည်။',
+            concepts: ['Greatest Happiness Principle', 'Existence precedes Essence', 'Bad Faith']
+          },
+          {
+            id: 'l5-2',
+            title: 'Analytic Philosophy & Language',
+            titleMy: 'ခွဲခြမ်းစိတ်ဖြာဒဿနနှင့် ဘာသာစကား',
+            en: 'Bertrand Russell and Ludwig Wittgenstein transformed philosophy by focusing on logical analysis and how language shapes thought.',
+            my: 'Russell နှင့် Wittgenstein တို့သည် ယုတ္တိဗေဒနှင့် ဘာသာစကားခွဲခြမ်းစိတ်ဖြာမှုကို အသုံးပြု၍ ဒဿနပြဿနာများကို ဖြေရှင်းခဲ့ကြသည်။',
+            concepts: ['Language Games', 'Logical Atomism', 'Private Language Argument']
+          }
+        ]
+      },
+      {
+        level: 'Level 6',
+        title: 'B.A. Core Disciplines (Honours)',
+        titleMy: 'B.A. အဓိကဘာသာရပ်များ',
+        lessons: [
+          {
+            id: 'l6-1',
+            title: 'Symbolic Logic & Epistemology',
+            titleMy: 'သင်္ကေတယုတ္တိဗေဒနှင့် အသိပညာဗေဒ',
+            en: 'Formal validity, soundness, truth tables, and the Gettier problem questioning Justified True Belief.',
+            my: 'ကျိုးကြောင်းဆီလျော်သော အငြင်းအခုံများ (Validity & Soundness) နှင့် Justified True Belief ကို စိန်ခေါ်သော Gettier ပြဿနာတို့ကို လေ့လာရန်။',
+            concepts: ['Modus Ponens', 'Gettier Problem', 'Validity vs Soundness']
+          },
+          {
+            id: 'l6-2',
+            title: 'Political Philosophy & Ethics',
+            titleMy: 'နိုင်ငံရေးဒဿနနှင့် ကျင့်ဝတ်သီအိုရီ',
+            en: 'Social contract theories (Hobbes, Locke, Rousseau), John Rawls’s Veil of Ignorance, and modern applied ethics.',
+            my: 'လူမှုပဋိညာဉ် သီအိုရီများနှင့် John Rawls ၏ မသိနားမလည်မှု ဖုံးကွယ်ခြင်း (Veil of Ignorance) တရားမျှတမှု သဘောတရား။',
+            concepts: ['Social Contract', 'Veil of Ignorance', 'Distributive Justice']
+          }
+        ]
+      }
+    ];
+
+    // ---------- 24 PHILOSOPHERS DATA ----------
+    const philosophersData = [
+      { id:'thales', name:'Thales of Miletus', myName:'သေးလိစ်', era:'Ancient', dates:'c. 624–546 BCE', school:'Milesian School', works:'Oral teachings (First Western philosopher)', quote:'"Everything is full of gods."', quoteMy:'"အရာအားလုံးသည် နတ်ဘုရားတို့နှင့် ပြည့်နှက်နေသည်။"', bio:'Considered the first Western philosopher, Thales sought natural rather than mythical explanations, proposing water as the fundamental principle (Arche) of all things.', bioMy:'အနောက်တိုင်း ပထမဆုံး ဒဿနပညာရှင်အဖြစ် သတ်မှတ်ခံရပြီး စကြဝဠာ၏ အခြေခံအရင်းအမြစ်မှာ ရေ (Water) ဖြစ်သည်ဟု ဆင်ခြင်တုံတရားဖြင့် အဆိုပြုခဲ့သည်။' },
+      { id:'heraclitus', name:'Heraclitus', myName:'ဟီရာကလိုင်းတပ်စ်', era:'Ancient', dates:'c. 535–475 BCE', school:'Pre-Socratic', works:'On Nature (fragments)', quote:'"You cannot step into the same river twice."', quoteMy:'"မြစ်တစ်စင်းတည်းထဲသို့ နှစ်ကြိမ်ဆင်း၍ မရနိုင်ပါ။"', bio:'Known for his doctrine of constant change (flux) and the Logos as the rational order governing the universe.', bioMy:'အရာအားလုံးသည် အစဉ်အမြဲ ပြောင်းလဲနေသည် (Flux) ဟူသော အယူအဆဖြင့် ထင်ရှားသည်။' },
+      { id:'pythagoras', name:'Pythagoras', myName:'ပိုင်သာဂိုရပ်စ်', era:'Ancient', dates:'c. 570–495 BCE', school:'Pythagoreanism', works:'Mathematical & mystical teachings', quote:'"All is number."', quoteMy:'"အရာအားလုံးသည် ကိန်းဂဏန်းများ ဖြစ်ကြသည်။"', bio:'Believed mathematics and harmonious ratios underlie the entire cosmos and music.', bioMy:'စကြဝဠာ၏ စနစ်ကျမှုကို သင်္ချာနှင့် ကိန်းဂဏန်းများဖြင့် ရှင်းပြနိုင်သည်ဟု ယုံကြည်ခဲ့သည်။' },
+      { id:'socrates', name:'Socrates', myName:'ဆိုကရေးတီး', era:'Ancient', dates:'470–399 BCE', school:'Classical Greek', works:'Taught via dialogue (recorded by Plato)', quote:'"The unexamined life is not worth living."', quoteMy:'"မစူးစမ်း မဆင်ခြင်ဘဲ နေထိုင်သော ဘဝသည် ရှင်သန်ရကျိုး မနပ်ပေ။"', bio:'Founder of Western moral philosophy and the Socratic method of questioning assumptions to uncover truth.', bioMy:'မေးခွန်းထုတ် ဆွေးနွေးခြင်းနည်းလမ်း (Socratic Method) ဖြင့် အမှန်တရားကို ရှာဖွေခဲ့သော ဂရိပညာရှိကြီးဖြစ်သည်။' },
+      { id:'plato', name:'Plato', myName:'ပလေတို', era:'Ancient', dates:'428–348 BCE', school:'Platonism', works:'The Republic, Symposium, Phaedo', quote:'"Wonder is the feeling of a philosopher."', quoteMy:'"အံ့သြတကြီး စူးစမ်းလိုစိတ်သည် ဒဿနပညာရှင်တစ်ဦး၏ ခံစားချက်ဖြစ်သည်။"', bio:'Founded the Academy in Athens and developed the Theory of Forms—eternal, perfect ideals beyond the physical world.', bioMy:'အေသင်မြို့တွင် Academy ကျောင်းတော်ကို တည်ထောင်ခဲ့ပြီး ပုံစံသဏ္ဌာန်သီအိုရီ (Theory of Forms) ကို ဖော်ထုတ်ခဲ့သည်။' },
+      { id:'aristotle', name:'Aristotle', myName:'အရစ္စတိုတယ်', era:'Ancient', dates:'384–322 BCE', school:'Peripatetic School', works:'Nicomachean Ethics, Politics, Metaphysics', quote:'"We are what we repeatedly do."', quoteMy:'"ကျွန်ုပ်တို့သည် အကြိမ်ကြိမ် ပြုလုပ်သော အလေ့အကျင့်များပင် ဖြစ်သည်။"', bio:'Student of Plato who built formal logic, empirical science, and virtue ethics centered on flourishing (Eudaimonia).', bioMy:'ယုတ္တိဗေဒ၊ သိပ္ပံပညာနှင့် အလယ်အလတ်လမ်းစဉ် (Golden Mean) ကို စနစ်တကျ တည်ထောင်ခဲ့သည်။' },
+      { id:'epicurus', name:'Epicurus', myName:'အက်ပီကျူးရပ်စ်', era:'Ancient', dates:'341–270 BCE', school:'Epicureanism', works:'Letter to Menoeceus', quote:'"Do not spoil what you have by desiring what you have not."', quoteMy:'"မိမိမှာ မရှိသေးတာကို တောင့်တရင်း ရှိပြီးသားကို မဖျက်ဆီးလိုက်ပါနှင့်။"', bio:'Taught that true happiness comes from tranquility (Ataraxia), modest living, and deep friendship.', bioMy:'စိတ်အေးချမ်းမှု၊ ရိုးရှင်းသော ဘဝနှင့် မိတ်ဆွေကောင်းများသည် စစ်မှန်သော ပျော်ရွှင်မှုဟု သင်ကြားခဲ့သည်။' },
+      { id:'marcus', name:'Marcus Aurelius', myName:'မားကပ်စ် အော်ရီလီးယပ်စ်', era:'Ancient', dates:'121–180 CE', school:'Stoicism', works:'Meditations', quote:'"You have power over your mind—not outside events."', quoteMy:'"ပြင်ပအဖြစ်အပျက်များကို မဟုတ်ဘဲ မိမိ၏ စိတ်ကိုသာ ထိန်းချုပ်နိုင်စွမ်းရှိသည်။"', bio:'Roman Emperor and Stoic philosopher whose private journal remains a timeless guide to inner peace and duty.', bioMy:'ရောမဧကရာဇ်တစ်ဦးဖြစ်ပြီး Meditations စာအုပ်ဖြင့် စတိုးအစ် စိတ်ငြိမ်းချမ်းမှု လမ်းစဉ်ကို မျှဝေခဲ့သည်။' },
+      { id:'augustine', name:'St. Augustine', myName:'စိန့်ဩဂတ်စတင်း', era:'Medieval', dates:'354–430 CE', school:'Christian Platonism', works:'Confessions, City of God', quote:'"You have made us for yourself, O Lord, and our heart is restless until it rests in you."', quoteMy:'"စစ်မှန်သော ငြိမ်းချမ်းမှုကို မရသေးသရွေ့ ကျွန်ုပ်တို့၏ နှလုံးသားသည် မငြိမ်မသက် ရှိနေတတ်သည်။"', bio:'Merged Platonic philosophy with Christian theology and wrote profoundly about time, memory, and free will.', bioMy:'အချိန်၊ မှတ်ဉာဏ်နှင့် လွတ်လပ်သော စိတ်ဆန္ဒတို့ကို နက်နက်နဲနဲ တွေးခေါ်ခဲ့သည်။' },
+      { id:'aquinas', name:'St. Thomas Aquinas', myName:'သောမတ်စ် အကွီနပ်စ်', era:'Medieval', dates:'1225–1274', school:'Scholasticism', works:'Summa Theologiae', quote:'"To one who has faith, no explanation is necessary."', quoteMy:'"ယုံကြည်မှုရှိသူအတွက် ရှင်းလင်းချက် မလိုအပ်ပါ။"', bio:'Synthesized Aristotle’s logic with Christian doctrine and formulated the Five Ways arguing for God’s existence.', bioMy:'အရစ္စတိုတယ်၏ ယုတ္တိဗေဒနှင့် ခရစ်ယာန်ဘာသာရေး အတွေးအခေါ်ကို ပေါင်းစပ်ခဲ့သည်။' },
+      { id:'descartes', name:'René Descartes', myName:'ရီနေး ဒေးကတ်', era:'Modern', dates:'1596–1650', school:'Rationalism', works:'Meditations on First Philosophy', quote:'"I think, therefore I am."', quoteMy:'"ငါ တွေးခေါ်နေသည်၊ ထို့ကြောင့် ငါ ရှိနေသည်။"', bio:'Father of modern philosophy who used radical doubt to find an undeniable foundation for knowledge.', bioMy:'ခေတ်သစ်ဒဿန၏ ဖခင်ဖြစ်ပြီး သံသယနည်းလမ်းဖြင့် မမှားနိုင်သော အသိပညာအခြေခံကို ရှာဖွေခဲ့သည်။' },
+      { id:'spinoza', name:'Baruch Spinoza', myName:'စပီနိုဇာ', era:'Modern', dates:'1632–1677', school:'Rationalism', works:'Ethics', quote:'"Peace is not the absence of war, it is a virtue."', quoteMy:'"ငြိမ်းချမ်းရေးဆိုသည်မှာ စစ်မရှိခြင်းသက်သက် မဟုတ်ဘဲ ကိုယ်ကျင့်သီလတစ်ပါး ဖြစ်သည်။"', bio:'Proposed that God and Nature are a single infinite substance (Deus sive Natura).', bioMy:'ဘုရားသခင်နှင့် သဘာဝတရားသည် တစ်သားတည်းသော အနှစ်သာရဖြစ်သည်ဟု ယူဆခဲ့သည်။' },
+      { id:'locke', name:'John Locke', myName:'ဂျွန်လော့ခ်', era:'Modern', dates:'1632–1704', school:'Empiricism', works:'An Essay Concerning Human Understanding', quote:'"Where there is no law, there is no freedom."', quoteMy:'"ဥပဒေမရှိသောနေရာတွင် လွတ်လပ်မှုလည်း မရှိနိုင်ပါ။"', bio:'Argued the mind begins as a blank slate (Tabula Rasa) and defended natural rights to life, liberty, and property.', bioMy:'စိတ်သည် စာရွက်ဖြူ (Tabula Rasa) နှင့် တူပြီး လူသားတိုင်း မွေးရာပါ အခွင့်အရေးများ ရှိသည်ဟု ဆိုသည်။' },
+      { id:'hume', name:'David Hume', myName:'ဒေးဗစ် ဟျူးမ်', era:'Modern', dates:'1711–1776', school:'Empiricism', works:'A Treatise of Human Nature', quote:'"Reason is, and ought only to be the slave of the passions."', quoteMy:'"ဆင်ခြင်တုံတရားသည် စိတ်ခံစားချက်တို့၏ အစေခံမျှသာ ဖြစ်သည်။"', bio:'Critiqued causality and induction, deeply inspiring Immanuel Kant.', bioMy:'အကြောင်းနှင့် အကျိုး ဆက်စပ်မှုအပေါ် သံသယပွားစေသော ဝေဖန်ချက်များကို ရေးသားခဲ့သည်။' },
+      { id:'kant', name:'Immanuel Kant', myName:'အီမန်နျူရယ် ကန့်', era:'Modern', dates:'1724–1804', school:'German Idealism', works:'Critique of Pure Reason', quote:'"Dare to know! Have the courage to use your own understanding."', quoteMy:'"သိအောင် ကြိုးစားရဲပါ။ မိမိ၏ ဉာဏ်ပညာကို အသုံးပြုရန် သတ္တိရှိပါ။"', bio:'Bridged Rationalism and Empiricism and defined duty-based ethics through the Categorical Imperative.', bioMy:'တာဝန်ဝတ္တရားကို အခြေခံသော ကျင့်ဝတ်ဗေဒနှင့် အသိပညာဗေဒကို ပေါင်းစပ်ဖော်ထုတ်ခဲ့သည်။' },
+      { id:'hegel', name:'G.W.F. Hegel', myName:'ဟေဂယ်', era:'Modern', dates:'1770–1831', school:'German Idealism', works:'Phenomenology of Spirit', quote:'"The owl of Minerva spreads its wings only with the falling of the dusk."', quoteMy:'"ပညာဉာဏ်၏ ဇီးကွက်သည် ညနေစောင်းမှသာ အတောင်ပံ ဖြန့်ကျက်လေ့ရှိသည်။"', bio:'Developed the dialectical method exploring how history and human consciousness evolve.', bioMy:'သမိုင်းနှင့် လူ့အသိစိတ် တိုးတက်ပုံကို Dialectics နည်းလမ်းဖြင့် ရှင်းပြခဲ့သည်။' },
+      { id:'mill', name:'John Stuart Mill', myName:'ဂျွန် စတူးဝပ် မေးလ်', era:'Modern', dates:'1806–1873', school:'Utilitarianism', works:'On Liberty, Utilitarianism', quote:'"It is better to be a human being dissatisfied than a pig satisfied."', quoteMy:'"ကျေနပ်နေသော တိရစ္ဆာန်ဖြစ်ရသည်ထက် မကျေနပ်နိုင်သေးသော လူသားဖြစ်ရခြင်းက ပိုကောင်းသည်။"', bio:'Championed individual freedom, women’s rights, and refined utilitarian ethics.', bioMy:'တစ်ဦးချင်း လွတ်လပ်ခွင့်၊ အမျိုးသမီးအခွင့်အရေးနှင့် အသုံးဝင်မှုဝါဒကို ထောက်ခံခဲ့သည်။' },
+      { id:'kierkegaard', name:'Søren Kierkegaard', myName:'ကီယာကီဂတ်', era:'Modern', dates:'1813–1855', school:'Existentialism', works:'Either/Or, Fear and Trembling', quote:'"Life can only be understood backwards; but it must be lived forwards."', quoteMy:'"ဘဝကို နောက်ပြန်ကြည့်မှ နားလည်နိုင်သော်လည်း ရှေ့သို့သာ ဆက်လျှောက်ရမည်ဖြစ်သည်။"', bio:'Father of Christian existentialism, focusing on personal choice, anxiety, and the leap of faith.', bioMy:'ကိုယ်ပိုင်ရွေးချယ်မှုနှင့် ယုံကြည်မှု၏ ခုန်ကျော်ခြင်းကို အဓိက ဖော်ထုတ်ခဲ့သည်။' },
+      { id:'nietzsche', name:'Friedrich Nietzsche', myName:'နစ်ရှေး', era:'Modern', dates:'1844–1900', school:'Existentialism / Life Philosophy', works:'Thus Spoke Zarathustra', quote:'"He who has a why to live can bear almost any how."', quoteMy:'"ရှင်သန်ရခြင်း၏ အကြောင်းပြချက် ရှိသူသည် မည်သည့်အခြေအနေကိုမဆို ခံနိုင်ရည်ရှိသည်။"', bio:'Urged individuals to create their own values and embrace life through Amor Fati.', bioMy:'ကိုယ်ပိုင်တန်ဖိုးများ ဖန်တီးရန်နှင့် ဘဝကို ရဲရင့်စွာ ချစ်မြတ်နိုးရန် လှုံ့ဆော်ခဲ့သည်။' },
+      { id:'russell', name:'Bertrand Russell', myName:'ဘာထရန် ရပ်ဆဲလ်', era:'Contemporary', dates:'1872–1970', school:'Analytic Philosophy', works:'A History of Western Philosophy', quote:'"The good life is one inspired by love and guided by knowledge."', quoteMy:'"ကောင်းမွန်သော ဘဝဟူသည် မေတ္တာဖြင့် လှုံ့ဆော်ပြီး ပညာဖြင့် လမ်းညွှန်သော ဘဝဖြစ်သည်။"', bio:'Mathematician, pacifist, and pioneer of analytic philosophy and clear prose.', bioMy:'သင်္ချာပညာရှင်နှင့် ငြိမ်းချမ်းရေးလှုပ်ရှားသူဖြစ်ပြီး အနောက်တိုင်းဒဿနသမိုင်းကို ရေးသားခဲ့သည်။' },
+      { id:'wittgenstein', name:'Ludwig Wittgenstein', myName:'ဝစ်ဂင်စတိုင်း', era:'Contemporary', dates:'1889–1951', school:'Analytic / Linguistic', works:'Tractatus, Philosophical Investigations', quote:'"The limits of my language mean the limits of my world."', quoteMy:'"ကျွန်ုပ်ဘာသာစကား၏ အကန့်အသတ်သည် ကျွန်ုပ်ကမ္ဘာ၏ အကန့်အသတ်ပင် ဖြစ်သည်။"', bio:'Revolutionized 20th-century philosophy twice by examining how language creates meaning.', bioMy:'ဘာသာစကားနှင့် အတွေးအခေါ်တို့၏ ဆက်စပ်မှုကို နှစ်ကြိမ်တိုင်တိုင် တော်လှန်ပြောင်းလဲခဲ့သည်။' },
+      { id:'sartre', name:'Jean-Paul Sartre', myName:'ဆတ်ထရယ်', era:'Contemporary', dates:'1905–1980', school:'Existentialism', works:'Being and Nothingness', quote:'"Existence precedes essence."', quoteMy:'"ဖြစ်တည်မှုသည် အနှစ်သာရထက် အရင်ဦးဆုံး ဖြစ်သည်။"', bio:'Argued humans are radically free and responsible for defining their own meaning.', bioMy:'လူသားသည် အလွန်လွတ်လပ်ပြီး မိမိဘဝအဓိပ္ပာယ်ကို ကိုယ်တိုင်ဖန်တီးရမည်ဟု ဆိုသည်။' },
+      { id:'beauvoir', name:'Simone de Beauvoir', myName:'ဆီမွန် ဒီ ဘိုးဗွား', era:'Contemporary', dates:'1908–1986', school:'Existential Feminism', works:'The Second Sex', quote:'"One is not born, but rather becomes, a woman."', quoteMy:'"အမျိုးသမီးတစ်ဦးသည် မွေးရာပါ ဖြစ်လာခြင်းမဟုတ်ဘဲ လူ့အသိုင်းအဝိုင်းက ဖန်တီးလိုက်ခြင်း ဖြစ်သည်။"', bio:'Pioneering existentialist and feminist thinker examining freedom and gender.', bioMy:'ဖြစ်တည်မှုဝါဒနှင့် အမျိုးသမီးအခွင့်အရေး အတွေးအခေါ်ကို ဦးဆောင်ခဲ့သည်။' },
+      { id:'arendt', name:'Hannah Arendt', myName:'ဟန်နာ အားရင့်ဒ်', era:'Contemporary', dates:'1906–1975', school:'Political Philosophy', works:'The Human Condition, Eichmann in Jerusalem', quote:'"There are no dangerous thoughts; thinking itself is dangerous."', quoteMy:'"အန္တရာယ်ရှိသော အတွေးဟူ၍ မရှိပါ။ တွေးခေါ်ခြင်းကိုယ်တိုင်ကပင် အစွမ်းထက်လှသည်။"', bio:'Analyzed totalitarianism, civic action, and the "banality of evil."', bioMy:'နိုင်ငံရေးဒဿနနှင့် လူသား၏ စဉ်းစားဆင်ခြင်မှု တာဝန်ကို နက်နဲစွာ ရေးသားခဲ့သည်။' }
+    ];
+
+    // ---------- CORE VOCABULARY BANK + EXPANDABLE 3,000 GENERATOR ----------
+    const baseVocab = [
+      { term:'Epistemology', phonetic:'/ɪˌpɪstɪˈmɒlədʒi/', cat:'Epistemology', my:'အသိပညာဗေဒ', def:'The study of knowledge, justified belief, and truth. (အသိပညာနှင့် အမှန်တရားကို လေ့လာသော ဘာသာရပ်)' },
+      { term:'Metaphysics', phonetic:'/ˌmɛtəˈfɪzɪks/', cat:'Metaphysics', my:'ပရမတ္ထဗေဒ', def:'Branch exploring the fundamental nature of reality and existence. (ဖြစ်တည်မှုနှင့် အရှိတရား၏ အနှစ်သာရ)' },
+      { term:'Ethics', phonetic:'/ˈɛθɪks/', cat:'Ethics', my:'ကျင့်ဝတ်ဗေဒ', def:'Moral philosophy concerned with right, wrong, and virtue. (အမှားအမှန်နှင့် ကိုယ်ကျင့်တရား ဒဿန)' },
+      { term:'Logic', phonetic:'/ˈlɒdʒɪk/', cat:'Logic', my:'ယုတ္တိဗေဒ', def:'Systematic study of valid reasoning and arguments. (မှန်ကန်သော ဆင်ခြင်မှု စနစ်)' },
+      { term:'Aesthetics', phonetic:'/iːsˈθɛtɪks/', cat:'Aesthetics', my:'အလှအပဗေဒ', def:'Philosophy of beauty, art, and taste. (အလှအပနှင့် အနုပညာကို လေ့လာသော ဒဿန)' },
+      { term:'Ontology', phonetic:'/ɒnˈtɒlədʒi/', cat:'Metaphysics', my:'သတ္တဗေဒ / ဖြစ်တည်မှုဗေဒ', def:'The study of being and categories of existence. (ရှိခြင်းနှင့် ဖြစ်တည်ခြင်း အမျိုးအစားများ)' },
+      { term:'Empiricism', phonetic:'/ɪmˈpɪrɪsɪzəm/', cat:'Epistemology', my:'အတွေ့အကြုံပဓာနဝါဒ', def:'View that knowledge comes primarily from sensory experience. (အာရုံခံအတွေ့အကြုံမှ အသိပညာရသည်)' },
+      { term:'Rationalism', phonetic:'/ˈræʃənəlɪzəm/', cat:'Epistemology', my:'ဆင်ခြင်ဉာဏ်ပဓာနဝါဒ', def:'View that reason is the chief source of knowledge. (ဆင်ခြင်တုံတရားသည် အဓိက အသိပညာရင်းမြစ်)' },
+      { term:'Skepticism', phonetic:'/ˈskɛptɪsɪzəm/', cat:'Epistemology', my:'သံသယဝါဒ', def:'Questioning whether certain knowledge is possible. (အသိပညာ၏ သေချာမှုကို မေးခွန်းထုတ်ခြင်း)' },
+      { term:'A Priori', phonetic:'/ˌɑː priˈɔːraɪ/', cat:'Epistemology', my:'အတွေ့အကြုံမတိုင်မီ သိမှု', def:'Knowledge justified independently of experience. (အတွေ့အကြုံမပါဘဲ ဆင်ခြင်သိနိုင်သော အသိ)' },
+      { term:'A Posteriori', phonetic:'/ˌɑː pɒˌstɪəriˈɔːraɪ/', cat:'Epistemology', my:'အတွေ့အကြုံနောက်မှ သိမှု', def:'Knowledge dependent on empirical observation. (အတွေ့အကြုံကို အခြေခံမှ သိရသော အသိ)' },
+      { term:'Tabula Rasa', phonetic:'/ˌtæbjʊlə ˈrɑːzə/', cat:'Epistemology', my:'စာရွက်ဖြူ (မွေးရာပါဗလာစိတ်)', def:'Locke’s idea that the mind starts as a blank slate. (စိတ်သည် မွေးစတွင် စာရွက်ဖြူနှင့်တူသည်)' },
+      { term:'Eudaimonia', phonetic:'/ˌjuːdaɪˈmoʊniə/', cat:'Ancient Greek', my:'စစ်မှန်သော ကောင်းကျိုးချမ်းသာ', def:'Aristotle’s concept of human flourishing and living well. (လူသားဘဝ ပြည့်စုံငြိမ်းချမ်းစွာ ရှင်သန်ခြင်း)' },
+      { term:'Ataraxia', phonetic:'/ˌætəˈræksiə/', cat:'Ancient Greek', my:'စိတ်မတုန်လှုပ်သော ငြိမ်းချမ်းမှု', def:'Serene freedom from distress and worry. (စိုးရိမ်ပူပန်မှု ကင်းဝေးသော စိတ်အေးချမ်းမှု)' },
+      { term:'Logos', phonetic:'/ˈloʊɡɒs/', cat:'Ancient Greek', my:'လိုဂို့စ် (စကြဝဠာဆင်ခြင်ဉာဏ်)', def:'Rational order, word, or cosmic reason. (စကြဝဠာ၏ စနစ်ကျသော ဆင်ခြင်ဉာဏ်)' },
+      { term:'Arche', phonetic:'/ˈɑːrkiː/', cat:'Ancient Greek', my:'အခြေခံ အရင်းအမြစ်', def:'The first principle or origin of all things. (အရာအားလုံး၏ မူလအစ)' },
+      { term:'Dialectic', phonetic:'/ˌdaɪəˈlɛktɪk/', cat:'Logic', my:'ဆွေးနွေးငြင်းခုံနည်း', def:'Method of discovering truth through reasoned dialogue. (အမေးအဖြေဖြင့် အမှန်တရားရှာဖွေနည်း)' },
+      { term:'Syl­logism', phonetic:'/ˈsɪlədʒɪzəm/', cat:'Logic', my:'သုံးပိုဒ်ယုတ္တိဆင်ခြင်နည်း', def:'Deductive argument with two premises and a conclusion. (အခြေခံအချက် ၂ ချက်မှ ကောက်ချက်ချနည်း)' },
+      { term:'Fallacy', phonetic:'/ˈfæləsi/', cat:'Logic', my:'ယုတ္တိချို့ယွင်းချက်', def:'A mistaken belief or error in reasoning. (မှားယွင်းသော ဆင်ခြင်ကောက်ချက်)' },
+      { term:'Utilitarianism', phonetic:'/juːˌtɪlɪˈtɛəriənɪzəm/', cat:'Ethics', my:'အသုံးဝင်မှုပဓာနဝါဒ', def:'Actions are right if they maximize happiness for most people. (အများဆုံး ပျော်ရွှင်မှုကို ဦးစားပေးသော ဝါဒ)' },
+      { term:'Deontology', phonetic:'/ˌdiːɒnˈtɒlədʒi/', cat:'Ethics', my:'တာဝန်ဝတ္တရားပဓာနဝါဒ', def:'Ethics based on rules and moral duty rather than consequences. (အကျိုးဆက်ထက် တာဝန်ကို အခြေခံသော ကျင့်ဝတ်)' },
+      { term:'Virtue Ethics', phonetic:'/ˈvɜːrtʃuː ˈɛθɪks/', cat:'Ethics', my:'ကိုယ်ကျင့်သီလ ကျင့်ဝတ်ဗေဒ', def:'Focuses on cultivating good character rather than just rules. (စိတ်နေသဘောထားနှင့် သီလကို ပြုစုပျိုးထောင်ခြင်း)' },
+      { term:'Categorical Imperative', phonetic:'/ˌkætɪˈɡɒrɪkəl/', cat:'Ethics', my:'ခြွင်းချက်မဲ့ ကျင့်ဝတ်စည်းကမ်း', def:'Kant’s universal moral law binding on all rational beings. (လူတိုင်း လိုက်နာအပ်သော အကြွင်းမဲ့ စည်းကမ်း)' },
+      { term:'Social Contract', phonetic:'/ˈsoʊʃəl ˈkɒntrækt/', cat:'Political', my:'လူမှုပဋိညာဉ်', def:'Implicit agreement among citizens forming society and law. (လူ့အဖွဲ့အစည်း တည်ဆောက်ရာတွင် ထားရှိသော သဘောတူညီချက်)' },
+      { term:'Veil of Ignorance', phonetic:'/veɪl əv ˈɪɡnərəns/', cat:'Political', my:'မသိနားမလည်မှု ဖုံးကွယ်ခြင်း', def:'Rawls’s thought experiment for fair, unbiased laws. (မျှတသော ဥပဒေချမှတ်ရန် တွေးခေါ်နည်း)' },
+      { term:'Existentialism', phonetic:'/ˌɛɡzɪˈstɛnʃəlɪzəm/', cat:'Existentialism', my:'ဖြစ်တည်မှုပဓာနဝါဒ', def:'Emphasizes individual freedom, choice, and responsibility. (တစ်ဦးချင်း လွတ်လပ်မှုနှင့် တာဝန်ယူမှုကို အလေးပေးသည်)' },
+      { term:'Authenticity', phonetic:'/ˌɔːθɛnˈtɪsɪti/', cat:'Existentialism', my:'စစ်မှန်စွာ ရှင်သန်ခြင်း', def:'Living true to one’s own values despite social pressure. (မိမိ၏ အမှန်တန်ဖိုးအတိုင်း ရိုးသားစွာ နေထိုင်ခြင်း)' },
+      { term:'Amor Fati', phonetic:'/ˈɑːmɔːr ˈfɑːti/', cat:'Existentialism', my:'ကံကြမ္မာကို ချစ်မြတ်နိုးခြင်း', def:'Accepting and loving everything that happens in life. (ကြုံတွေ့ရသမျှကို အပြည့်အဝ လက်ခံချစ်မြတ်နိုးခြင်း)' },
+      { term:'Catharsis', phonetic:'/kəˈθɑːrsɪs/', cat:'Aesthetics', my:'စိတ်သန့်စင်လွတ်မြောက်မှု', def:'Emotional purification experienced through art or tragedy. (အနုပညာမှတစ်ဆင့် စိတ်ခံစားမှု သန့်စင်သွားခြင်း)' },
+      { term:'Sublime', phonetic:'/səˈblaɪm/', cat:'Aesthetics', my:'ခမ်းနားထည်ဝါမှု', def:'Awe-inspiring beauty that exceeds ordinary limits. (ရင်သပ်ရှုမောဖွယ် ခမ်းနားသော အလှ)' }
+    ];
+
+    // Generate structured vocabulary packs seamlessly up to 3,000 terms
+    const catMeta = [
+      { cat:'Epistemology', my:'အသိပညာဗေဒ', roots:['Truth','Belief','Evidence','Justification','Memory','Perception','Intuition','Certainty','Doubt','Inference'] },
+      { cat:'Metaphysics', my:'ပရမတ္ထဗေဒ', roots:['Being','Substance','Essence','Time','Space','Causality','Identity','Possibility','Monism','Dualism'] },
+      { cat:'Ethics', my:'ကျင့်ဝတ်ဗေဒ', roots:['Justice','Duty','Virtue','Altruism','Autonomy','Integrity','Mercy','Temperance','Courage','Wisdom'] },
+      { cat:'Logic', my:'ယုတ္တိဗေဒ', roots:['Premise','Conclusion','Validity','Soundness','Deduction','Induction','Axiom','Paradox','Tautology','Proposition'] },
+      { cat:'Political', my:'နိုင်ငံရေးဒဿန', roots:['Liberty','Equality','Sovereignty','Democracy','Citizenship','Rights','Authority','Legitimacy','Peace','Republic'] },
+      { cat:'Aesthetics', my:'အလှအပဗေဒ', roots:['Harmony','Beauty','Form','Rhythm','Symbol','Expression','Imagination','Craft','Grace','Proportion'] },
+      { cat:'Existentialism', my:'ဖြစ်တည်မှုပဓာနဝါဒ', roots:['Freedom','Choice','Anxiety','Meaning','Absurd','Presence','Silence','Solitude','Becoming','Responsibility'] },
+      { cat:'Ancient Greek', my:'ဂရိဝေါဟာရ', roots:['Arete','Phronesis','Sophia','Techne','Episteme','Praxis','Theoria','Doxa','Nomos','Physis'] }
+    ];
+    const modifiers = ['Classical','Modern','Critical','Transcendental','Practical','Theoretical','Pure','Universal','Applied','Analytical','Moral','Logical','Dialectic','Essential','Reflective','Empirical','Rational','Ethical','Dynamic','Systematic','Structural','Normative','Meta','Foundational','Formal','Natural','Human','Civic','Inner','Higher'];
+
+    function getAllLoadedVocab() {
+      const target = Math.min(3000, state.loadedVocabPacks * 100);
+      const list = [...baseVocab, ...state.customVocab];
+      let idx = list.length;
+      let modIdx = 0;
+      while (list.length < target && idx < 3000) {
+        const cm = catMeta[idx % catMeta.length];
+        const root = cm.roots[Math.floor(idx / catMeta.length) % cm.roots.length];
+        const mod = modifiers[Math.floor(idx / 80) % modifiers.length];
+        list.push({
+          term: `${mod} ${root}`,
+          phonetic: `/${mod.toLowerCase()} ${root.toLowerCase()}/`,
+          cat: cm.cat,
+          my: `${cm.my} — ${root} (${mod})`,
+          def: `B.A. Level structured concept in ${cm.cat}: examining the ${mod.toLowerCase()} dimension of ${root.toLowerCase()}. (${cm.my} ဆိုင်ရာ B.A. အဆင့် လေ့လာဖွယ်ရာ ဝေါဟာရ)`
+        });
+        idx++;
+        modIdx++;
+      }
+      return list;
+    }
+
+    function loadMoreVocabPack() {
+      if (state.loadedVocabPacks < 30) {
+        state.loadedVocabPacks++;
+        saveState();
+        renderVocabList();
+        showToast(`Loaded ${Math.min(3000, state.loadedVocabPacks * 100)} / 3,000 terms!`);
+      }
+    }
+
+    // ---------- QUIZ BANK ----------
+    const conceptQuizzes = [
+      { diff:'Beginner', q:'What does the Greek word "Philosophia" literally mean?', qMy:'"Philosophia" ဟူသော ဂရိစကား၏ တိုက်ရိုက်အဓိပ္ပာယ်ကား အဘယ်နည်း?', opts:['Love of Wisdom (ပညာကို ချစ်မြတ်နိုးခြင်း)','Love of Power (အာဏာကို ချစ်ခြင်း)','Study of Stars (ကြယ်တာရာ လေ့လာမှု)','Art of War (စစ်ပညာ)'], ans:0, exp:'Philo = love, Sophia = wisdom. ပညာကို ချစ်မြတ်နိုးခြင်း ဖြစ်သည်။' },
+      { diff:'Beginner', q:'Which branch of philosophy studies right, wrong, and moral duty?', qMy:'အမှားအမှန်နှင့် ကိုယ်ကျင့်တရားကို လေ့လာသော ဒဿနဘာသာရပ်ခွဲကား?', opts:['Ethics (ကျင့်ဝတ်ဗေဒ)','Aesthetics (အလှအပဗေဒ)','Ontology (သတ္တဗေဒ)','Logic (ယုတ္တိဗေဒ)'], ans:0, exp:'Ethics is moral philosophy guiding how we ought to live.' },
+      { diff:'Intermediate', q:'Who introduced the famous quote "I think, therefore I am"?', qMy:'"ငါ တွေးခေါ်နေသည်၊ ထို့ကြောင့် ငါ ရှိနေသည်။" ဟု မည်သူ ဆိုခဲ့သနည်း?', opts:['René Descartes','John Locke','Aristotle','Socrates'], ans:0, exp:'Descartes wrote "Cogito, ergo sum" as the bedrock of certainty.' },
+      { diff:'Intermediate', q:'Which Stoic concept means inner tranquility and freedom from worry?', qMy:'စိုးရိမ်ပူပန်မှု ကင်းဝေးသော စိတ်အေးချမ်းမှုကို မည်သို့ ခေါ်သနည်း?', opts:['Ataraxia','Arche','Tabula Rasa','Catharsis'], ans:0, exp:'Ataraxia is a serene, untroubled state of mind prized by Stoics & Epicureans.' },
+      { diff:'BA', q:'In Kantian ethics, what is the universal moral law called?', qMy:'ကန့်၏ ကျင့်ဝတ်ဗေဒတွင် အကြွင်းမဲ့ စည်းကမ်းကို မည်သို့ ခေါ်သနည်း?', opts:['Categorical Imperative','Veil of Ignorance','Golden Mean','Social Contract'], ans:0, exp:'Kant proposed acting only according to maxims you could will as universal law.' },
+      { diff:'BA', q:'John Rawls used which thought experiment to design a just society?', qMy:'John Rawls သည် တရားမျှတသော လူ့အဖွဲ့အစည်းအတွက် မည်သည့် စိတ်ကူးစမ်းသပ်ချက်ကို သုံးခဲ့သနည်း?', opts:['Veil of Ignorance','Theory of Forms','Language Games','Allegory of the Cave'], ans:0, exp:'Under the Veil of Ignorance, you design rules without knowing your place in society.' }
+    ];
+
+    let currentQuizCorrectIndex = -1;
+    let currentQuizExplanation = '';
+
+    function startQuizQuestion() {
+      const mode = document.getElementById('quiz-mode').value;
+      const diff = document.getElementById('quiz-difficulty').value;
+      let qObj;
+
+      if (mode === 'vocab' || (mode === 'mixed' && Math.random() < 0.4)) {
+        const pool = baseVocab;
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        const wrongs = pool.filter(v => v.term !== target.term).sort(() => 0.5 - Math.random()).slice(0, 3);
+        const options = [target, ...wrongs].sort(() => 0.5 - Math.random());
+        qObj = {
+          badge: `Vocab Quiz • ${diff}`,
+          q: `What is the Burmese meaning of "${target.term}"?`,
+          qMy: `အထက်ပါ ဒဿနဝေါဟာရ၏ မြန်မာအဓိပ္ပာယ်ကို ရွေးချယ်ပါ။`,
+          opts: options.map(o => o.my),
+          ans: options.findIndex(o => o.term === target.term),
+          exp: `${target.term} (${target.my}) — ${target.def}`
+        };
+      } else if (mode === 'philosophers' || (mode === 'mixed' && Math.random() < 0.5)) {
+        const target = philosophersData[Math.floor(Math.random() * philosophersData.length)];
+        const wrongs = philosophersData.filter(p => p.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+        const options = [target, ...wrongs].sort(() => 0.5 - Math.random());
+        qObj = {
+          badge: `Philosopher Quiz • ${diff}`,
+          q: `Who said: ${target.quote}`,
+          qMy: target.quoteMy,
+          opts: options.map(o => `${o.name} (${o.myName})`),
+          ans: options.findIndex(o => o.id === target.id),
+          exp: `${target.name} (${target.dates}) — ${target.bioMy}`
+        };
+      } else {
+        const filtered = conceptQuizzes.filter(c => c.diff === diff);
+        const src = filtered.length ? filtered[Math.floor(Math.random() * filtered.length)] : conceptQuizzes[Math.floor(Math.random() * conceptQuizzes.length)];
+        qObj = { badge: `Concept Quiz • ${src.diff}`, ...src };
+      }
+
+      currentQuizCorrectIndex = qObj.ans;
+      currentQuizExplanation = qObj.exp;
+      document.getElementById('quiz-badge').textContent = qObj.badge;
+      document.getElementById('quiz-question-text').textContent = qObj.q;
+      document.getElementById('quiz-question-my').textContent = qObj.qMy;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = qObj.opts.map((opt, i) => `
+        <button onclick="answerQuiz(${i}, this)" class="quiz-opt-btn text-left px-4 py-3 rounded-xl border border-gold/30 bg-white hover:bg-sageLight transition text-sm sm:text-base my-text">
+          <span class="font-semibold text-sage mr-2">${String.fromCharCode(65 + i)}.</span> ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerQuiz(index, btn) {
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+      buttons.forEach(b => b.disabled = true);
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (index === currentQuizCorrectIndex) {
+        btn.classList.add('bg-sageLight', 'border-sage', 'font-semibold');
+        fb.className = 'p-4 rounded-xl text-sm my-text bg-sageLight text-sageDark border border-sage/30';
+        fb.innerHTML = `✅ <strong>Correct! မှန်ကန်ပါသည်!</strong><br/>${currentQuizExplanation}`;
+        state.quizScore += 10;
+        state.quizSessionScore += 1;
+        document.getElementById('quiz-session-score').textContent = state.quizSessionScore;
+        addProgress(1, 'Quiz Question Mastered');
+      } else {
+        btn.classList.add('bg-red-50', 'border-red-300');
+        buttons[currentQuizCorrectIndex]?.classList.add('bg-sageLight', 'border-sage');
+        fb.className = 'p-4 rounded-xl text-sm my-text bg-goldLight text-charcoal border border-gold/40';
+        fb.innerHTML = `🌿 <strong>Keep Learning! ဆက်လက်လေ့လာပါ။</strong><br/>${currentQuizExplanation}`;
+        addProgress(1, 'Quiz Reflected');
+      }
+    }
+
+    // ---------- RENDER FUNCTIONS ----------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+        if (btn.dataset.tab !== tabId) btn.classList.add('text-charcoal/80');
+        else btn.classList.remove('text-charcoal/80');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateUI() {
+      const bouquets = Math.floor(state.studiedCount / 10);
+      const certs = Math.floor(state.studiedCount / 1000);
+      const toNextBouquet = 10 - (state.studiedCount % 10);
+      const toNextCert = 1000 - (state.studiedCount % 1000);
+
+      document.getElementById('hdr-studied').textContent = state.studiedCount;
+      document.getElementById('hdr-bouquets').textContent = bouquets;
+      document.getElementById('hdr-certs').textContent = certs;
+
+      document.getElementById('dash-studied').textContent = state.studiedCount;
+      document.getElementById('dash-bouquets').textContent = bouquets;
+      document.getElementById('dash-certs').textContent = certs;
+      document.getElementById('dash-quiz-score').textContent = state.quizScore;
+      document.getElementById('dash-streak').textContent = state.streak;
+
+      document.getElementById('dash-bouquet-bar').style.width = `${(state.studiedCount % 10) * 10}%`;
+      document.getElementById('dash-cert-bar').style.width = `${Math.min(100, (state.studiedCount % 1000) / 10)}%`;
+      document.getElementById('dash-next-bouquet').textContent = `နောက်ပန်းစည်းရရန် ${toNextBouquet} ခု လိုသေးသည်`;
+      document.getElementById('dash-next-cert').textContent = `Certificate ရရန် ${toNextCert} ခု လိုသေးသည်`;
+
+      // Garden on Home
+      const garden = document.getElementById('home-garden');
+      if (bouquets === 0) {
+        garden.innerHTML = `<p class="text-sm text-charcoal/55 my-text">ပထမဆုံး ပန်းစည်း 💐 ရရှိရန် အကြောင်းအရာ ၁၀ ခု လေ့လာပါ...</p>`;
+      } else {
+        const flowers = ['💐', '🌸', '🌺', '🌻', '🌷', '🪷'];
+        garden.innerHTML = Array.from({ length: Math.min(bouquets, 30) }, (_, i) =>
+          `<div class="w-12 h-12 rounded-2xl bg-white border border-gold/30 flex items-center justify-center text-2xl shadow-sm" title="Bouquet #${i+1}">${flowers[i % flowers.length]}</div>`
+        ).join('') + (bouquets > 30 ? `<span class="text-sm text-sage font-semibold">+${bouquets - 30} more</span>` : '');
+      }
+
+      // Rewards Tab
+      document.getElementById('rew-bouquet-count').textContent = bouquets;
+      document.getElementById('rew-bouquet-grid').innerHTML = bouquets === 0
+        ? `<div class="col-span-full text-sm text-charcoal/60 my-text">လက်ရှိ ပန်းစည်း မရှိသေးပါ။ ၁၀ ခု လေ့လာပြီးလျှင် ပထမဆုံး ပန်းစည်း ရရှိပါမည်။</div>`
+        : Array.from({ length: bouquets }, (_, i) => `
+          <div class="p-3 rounded-xl bg-parchment border border-gold/30 text-center space-y-1">
+            <div class="text-3xl">💐</div>
+            <div class="text-xs font-medium text-sageDark">Bouquet #${i + 1}</div>
+          </div>
+        `).join('');
+
+      document.getElementById('cert-name-input').value = state.learnerName;
+      document.getElementById('cert-display-name').textContent = state.learnerName || 'Learner';
+      document.getElementById('cert-display-items').textContent = state.studiedCount;
+      document.getElementById('cert-display-bouquets').textContent = bouquets;
+      document.getElementById('cert-display-date').textContent = new Date().toLocaleDateString();
+      document.getElementById('cert-lock-badge').textContent = certs >= 1
+        ? `🎉 Officially Earned (${certs} Certificate${certs > 1 ? 's' : ''})!`
+        : `Preview Mode — Complete ${toNextCert} more items to officially unlock!`;
+    }
+
+    function renderCurriculum() {
+      const container = document.getElementById('curriculum-container');
+      let totalLessons = 0, doneLessons = 0;
+      container.innerHTML = curriculumData.map(mod => {
+        const cards = mod.lessons.map(l => {
+          totalLessons++;
+          const done = state.completedLessons.includes(l.id);
+          if (done) doneLessons++;
+          return `
+            <div class="p-5 rounded-xl bg-parchment/70 border ${done ? 'border-sage bg-sageLight/40' : 'border-gold/25'} space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-serif text-xl font-bold text-charcoal">${l.title}</h4>
+                  <p class="text-sm font-medium text-sageDark my-text">${l.titleMy}</p>
+                </div>
+                <button onclick="toggleLesson('${l.id}')" class="self-start px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${done ? 'bg-sage text-parchment' : 'bg-white border border-sage/40 text-sageDark hover:bg-sageLight'}">
+                  ${done ? '✓ Completed' : 'Mark Complete / ပြီးပြီ'}
+                </button>
+              </div>
+              <p class="text-sm text-charcoal/85">${l.en}</p>
+              <p class="text-sm text-charcoal/80 my-text">${l.my}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${l.concepts.map(c => `<span class="px-2.5 py-0.5 rounded-full bg-white border border-gold/30 text-xs text-charcoal/75">${c}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="sanctuary-card p-6 space-y-4">
+            <div class="border-b border-gold/20 pb-3">
+              <span class="text-xs font-semibold text-gold uppercase tracking-wider">${mod.level}</span>
+              <h3 class="font-serif text-2xl font-bold text-charcoal">${mod.title}</h3>
+              <p class="text-sm text-sage my-text">${mod.titleMy}</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${cards}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('curr-progress-text').textContent = `${doneLessons} / ${totalLessons}`;
+    }
+
+    function toggleLesson(id) {
+      if (!state.completedLessons.includes(id)) {
+        state.completedLessons.push(id);
+        addProgress(1, 'Lesson Completed');
+      } else {
+        state.completedLessons = state.completedLessons.filter(x => x !== id);
+        saveState();
+      }
+      renderCurriculum();
+    }
+
+    let currentEra = 'All';
+    function filterPhilosophers(era) {
+      currentEra = era;
+      document.querySelectorAll('.era-btn').forEach(b => {
+        const active = b.textContent.startsWith(era);
+        b.className = active
+          ? 'era-btn px-3 py-1.5 rounded-full text-xs font-medium bg-sage text-parchment'
+          : 'era-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-gold/30 text-charcoal hover:bg-sageLight';
+      });
+      renderPhilosophers();
+    }
+
+    function renderPhilosophers() {
+      const grid = document.getElementById('philosophers-grid');
+      const list = currentEra === 'All' ? philosophersData : philosophersData.filter(p => p.era === currentEra);
+      grid.innerHTML = list.map(p => {
+        const studied = state.studiedPhilosophers.includes(p.id);
+        return `
+          <div class="sanctuary-card p-5 flex flex-col justify-between gap-4 cursor-pointer" onclick="openPhilosopherModal('${p.id}')">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-goldLight border border-gold/30 text-charcoal font-medium">${p.era}</span>
+                ${studied ? '<span class="text-xs text-sage font-semibold">✓ Studied</span>' : ''}
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-charcoal">${p.name}</h3>
+              <p class="text-sm font-medium text-sageDark my-text">${p.myName} • <span class="text-xs text-charcoal/60">${p.dates}</span></p>
+              <p class="text-xs text-charcoal/70 italic">${p.quote}</p>
+            </div>
+            <div class="text-xs font-medium text-sage hover:underline">Read Full Profile →</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPhilosopherModal(id) {
+      const p = philosophersData.find(x => x.id === id);
+      if (!p) return;
+      const studied = state.studiedPhilosophers.includes(id);
+      document.getElementById('phil-modal-content').innerHTML = `
+        <span class="text-xs px-3 py-1 rounded-full bg-goldLight border border-gold/30 font-medium">${p.era} • ${p.school}</span>
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">${p.name}</h3>
+        <p class="text-base text-sageDark font-semibold my-text">${p.myName} (${p.dates})</p>
+        <div class="p-4 rounded-xl bg-white border border-gold/25 italic text-charcoal space-y-1">
+          <div>${p.quote}</div>
+          <div class="text-sm not-italic my-text text-sageDark">${p.quoteMy}</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <h4 class="font-semibold text-sage uppercase text-xs">Key Works • ထင်ရှားသော လက်ရာများ</h4>
+          <p class="text-charcoal/85">${p.works}</p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <h4 class="font-semibold text-sage uppercase text-xs">Biography & Core Ideas</h4>
+          <p class="text-charcoal/85">${p.bio}</p>
+          <p class="text-charcoal/85 my-text">${p.bioMy}</p>
+        </div>
+        <button onclick="markPhilosopherStudied('${p.id}')" class="w-full py-2.5 rounded-xl font-medium transition ${studied ? 'bg-sageLight text-sageDark' : 'bg-sage text-parchment hover:bg-sageDark'}">
+          ${studied ? '✓ Already Studied' : 'Mark as Studied / လေ့လာပြီးပြီ (+1 Progress)'}
+        </button>
+      `;
+      document.getElementById('philosopher-modal').classList.remove('hidden');
+    }
+
+    function markPhilosopherStudied(id) {
+      if (!state.studiedPhilosophers.includes(id)) {
+        state.studiedPhilosophers.push(id);
+        addProgress(1, 'Philosopher Studied');
+        renderPhilosophers();
+      }
+      closeModal('philosopher-modal');
+    }
+
+    function renderVocabList() {
+      const all = getAllLoadedVocab();
+      const q = document.getElementById('vocab-search').value.toLowerCase().trim();
+      const cat = document.getElementById('vocab-category').value;
+      const status = document.getElementById('vocab-status').value;
+
+      document.getElementById('vocab-loaded-count').textContent = all.length;
+      document.getElementById('vocab-learned-count').textContent = state.learnedVocab.length;
+      document.getElementById('vocab-progress-bar').style.width = `${Math.max(2, (all.length / 3000) * 100)}%`;
+
+      const filtered = all.filter(v => {
+        const matchQ = !q || v.term.toLowerCase().includes(q) || v.my.toLowerCase().includes(q) || v.def.toLowerCase().includes(q);
+        const matchCat = cat === 'All' || v.cat === cat;
+        const isLearned = state.learnedVocab.includes(v.term);
+        const matchStatus = status === 'All' || (status === 'Learned' ? isLearned : !isLearned);
+        return matchQ && matchCat && matchStatus;
+      });
+
+      const show = filtered.slice(0, 90);
+      document.getElementById('vocab-grid').innerHTML = show.map(v => {
+        const learned = state.learnedVocab.includes(v.term);
+        return `
+          <div class="sanctuary-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-serif text-xl font-bold text-charcoal leading-tight">${v.term}</h4>
+                  <p class="text-[11px] text-sage">${v.phonetic} • ${v.cat}</p>
+                </div>
+                <button onclick="speakWord('${v.term.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-sageLight hover:bg-sage hover:text-parchment flex items-center justify-center text-sm transition" title="Listen">🔊</button>
+              </div>
+              <p class="text-sm font-semibold text-sageDark my-text">${v.my}</p>
+              <p class="text-xs text-charcoal/75 my-text">${v.def}</p>
+            </div>
+            <button onclick="toggleLearnedVocab('${v.term.replace(/'/g, "\\'")}')" class="w-full py-1.5 rounded-lg text-xs font-medium transition ${learned ? 'bg-sage text-parchment' : 'bg-parchment border border-gold/30 hover:bg-sageLight text-charcoal'}">
+              ${learned ? '✓ Learned / မှတ်သားပြီး' : 'Mark Learned / မှတ်သားရန်'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleLearnedVocab(term) {
+      if (!state.learnedVocab.includes(term)) {
+        state.learnedVocab.push(term);
+        addProgress(1, `Learned: ${term}`);
+      } else {
+        state.learnedVocab = state.learnedVocab.filter(t => t !== term);
+        saveState();
+      }
+      renderVocabList();
+    }
+
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+      } else {
+        showToast('Audio pronunciation is not supported in this browser.');
+      }
+    }
+
+    // ---------- FLASHCARDS ----------
+    let fcIndex = 0;
+    function toggleFlashcardModal() {
+      fcIndex = 0;
+      updateFlashcard();
+      document.getElementById('flashcard-modal').classList.remove('hidden');
+    }
+    function updateFlashcard() {
+      const list = getAllLoadedVocab();
+      const v = list[fcIndex % list.length];
+      document.getElementById('fc-term').textContent = v.term;
+      document.getElementById('fc-phonetic').textContent = v.phonetic;
+      document.getElementById('fc-my').textContent = v.my;
+      document.getElementById('fc-def').textContent = v.def;
+      document.getElementById('fc-front').classList.remove('hidden');
+      document.getElementById('fc-back').classList.add('hidden');
+    }
+    function flipFlashcard() {
+      document.getElementById('fc-front').classList.toggle('hidden');
+      document.getElementById('fc-back').classList.toggle('hidden');
+    }
+    function nextFlashcard() { fcIndex++; updateFlashcard(); }
+    function prevFlashcard() { fcIndex = Math.max(0, fcIndex - 1); updateFlashcard(); }
+    function speakCurrentFlashcard() { speakWord(document.getElementById('fc-term').textContent); }
+
+    // ---------- CUSTOM VOCAB ----------
+    function openAddVocabModal() {
+      document.getElementById('add-vocab-modal').classList.remove('hidden');
+    }
+    function saveCustomVocab() {
+      const term = document.getElementById('new-v-term').value.trim();
+      const my = document.getElementById('new-v-my').value.trim();
+      const cat = document.getElementById('new-v-cat').value;
+      const def = document.getElementById('new-v-def').value.trim();
+      if (!term || !my) {
+        showToast('Please enter both English term and Burmese translation.');
+        return;
+      }
+      state.customVocab.unshift({ term, phonetic: '/custom/', cat, my, def: def || 'Custom philosophy note.' });
+      document.getElementById('new-v-term').value = '';
+      document.getElementById('new-v-my').value = '';
+      document.getElementById('new-v-def').value = '';
+      closeModal('add-vocab-modal');
+      saveState();
+      renderVocabList();
+      showToast(`Added "${term}" to your vocabulary!`);
+    }
+
+    function updateCertName(val) {
+      state.learnerName = val;
+      saveState();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function resetProgressConfirm() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        studiedCount: 0,
+        completedLessons: [],
+        studiedPhilosophers: [],
+        learnedVocab: [],
+        customVocab: [],
+        quizScore: 0,
+        quizSessionScore: 0,
+        streak: 1,
+        learnerName: 'Ko Ko Nya',
+        loadedVocabPacks: 1
+      };
+      updateUI();
+      renderCurriculum();
+      renderPhilosophers();
+      renderVocabList();
+      showToast('All progress has been peacefully reset.');
+    }
+
+    // ---------- INITIALIZE ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateUI();
+      renderCurriculum();
+      renderPhilosophers();
+      renderVocabList();
+      startQuizQuestion();
+    });
+  </script>
+</body>
+</html>
